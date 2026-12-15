@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d63d8" />
+  <meta name="description" content="从大连出发，规划你的下一段旅行。目的地推荐、行程安排与预算估算。" />
+  <title>大连出发 · 全国旅行规划助手</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap');
+:root{font-family:'DM Sans','Noto Sans SC',system-ui,sans-serif;color:#132c4d;background:#f5f9ff;font-synthesis:none;text-rendering:optimizeLegibility;--blue:#1268df;--deep:#0c3972;--pale:#eaf3ff;--muted:#72839a;--line:#e2ebf7;--shadow:0 12px 34px rgba(25,77,137,.08)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;min-width:320px}button,input,select{font:inherit}button{cursor:pointer}.app-shell{overflow:hidden}.topbar{height:76px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.96);position:sticky;top:0;z-index:20;border-bottom:1px solid #e8f0fb;backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--deep);min-width:205px}.brand-mark{width:43px;height:43px;display:grid;place-items:center;color:var(--blue);background:#eaf3ff;border-radius:14px}.brand b{font-size:19px;letter-spacing:.03em;display:block}.brand small{display:block;font-size:10px;color:#7890ad;letter-spacing:.12em;margin-top:2px}.nav-links{display:flex;align-items:center;gap:clamp(14px,2.2vw,34px)}.nav-item{border:0;background:none;color:#536b88;font-size:13px;font-weight:600;padding:28px 0;position:relative}.nav-item:hover,.nav-item.active{color:var(--blue)}.nav-item.active:after{content:'';position:absolute;bottom:17px;left:0;right:0;height:2px;border-radius:2px;background:var(--blue)}.top-actions{display:flex;align-items:center;gap:13px}.searchbox{width:185px;height:36px;border:1px solid #e3edf9;border-radius:22px;display:flex;align-items:center;gap:8px;padding:0 12px;color:#8194ac;background:#f8fbff}.searchbox input{width:100%;border:0;outline:0;background:transparent;font-size:12px;color:#244568}.searchbox input::placeholder{color:#9aabc0}.avatar,.mobile-menu{border:0;display:grid;place-items:center;background:#eaf3ff;color:var(--blue);width:36px;height:36px;border-radius:50%}.mobile-menu{display:none}.hero{height:390px;position:relative;display:flex;align-items:center;padding:35px clamp(24px,8vw,120px);color:#fff;background:#1265bd;isolation:isolate}.hero-image{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(5,48,99,.72) 0%,rgba(7,73,133,.45) 48%,rgba(7,73,133,.08) 100%),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=90') center 48%/cover}.hero:after{content:'';position:absolute;z-index:-1;inset:auto 0 0;height:90px;background:linear-gradient(0deg,rgba(7,42,81,.25),transparent)}.hero-copy{max-width:630px;margin-top:-4px}.hero-kicker{font-size:12px;letter-spacing:.16em;font-weight:600;color:#d9edff;margin:0 0 16px}.hero h1{font-size:clamp(37px,5.1vw,65px);line-height:1.2;letter-spacing:-.045em;margin:0;font-weight:800;text-shadow:0 2px 18px rgba(0,33,73,.15)}.hero h1 em{font-style:normal;color:#d6edff}.hero-sub{font-size:14px;color:#e7f3ff;margin:20px 0 0;letter-spacing:.04em}.hero-stamp{position:absolute;right:clamp(24px,7vw,105px);bottom:30px;font-size:10px;letter-spacing:.18em;color:#e7f3ff;display:flex;gap:8px;align-items:center}.planner-wrap{max-width:1300px;margin:-42px auto 0;padding:0 28px;position:relative;z-index:2}.planner-card{background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 45px rgba(18,75,139,.15);border-radius:18px;padding:23px 26px 15px}.planner-heading{display:flex;align-items:center;gap:12px;margin-bottom:18px}.planner-icon{width:39px;height:39px;border-radius:12px;background:#e9f3ff;color:var(--blue);display:grid;place-items:center}.planner-heading h2{font-size:17px;margin:0 0 4px}.planner-heading p{font-size:11px;color:var(--muted);margin:0}.planner-fields{display:grid;grid-template-columns:1fr 1.15fr 1.15fr 1fr 1fr 1.15fr 1.3fr;gap:10px}.field{min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;background:#fff;min-height:69px}.field>span{display:flex;align-items:center;gap:6px;color:#8295ad;font-size:10px}.field>span svg{color:var(--blue)}.field strong,.field select,.field input{display:flex;align-items:center;justify-content:space-between;width:100%;min-width:0;border:0;outline:0;background:transparent;color:#183858;font-size:14px;font-weight:700;padding:0;appearance:none}.field input[type=date]{font-family:inherit;color-scheme:light}.field strong svg{color:#8ca1ba}.generate-btn{align-self:stretch;min-height:69px}.primary-btn{border:0;border-radius:10px;background:linear-gradient(105deg,#1882f4,#075bd4);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:13px;font-weight:700;padding:0 18px;box-shadow:0 8px 18px rgba(18,104,223,.16);transition:transform .2s,box-shadow .2s}.primary-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(18,104,223,.24)}.planner-foot{display:flex;gap:22px;padding:13px 2px 0;color:#91a2b7;font-size:10px}.planner-foot span{display:flex;align-items:center;gap:5px}.planner-foot svg{color:#39ad83}.section,.saved-section{max-width:1244px;margin:0 auto;padding:0 28px}.destinations-section{padding-top:58px;padding-bottom:44px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.section-head>div{display:flex;align-items:center;gap:13px}.section-mark{font-size:10px;color:#8da5c0;letter-spacing:.12em;font-weight:700;border-right:1px solid #d7e4f3;padding-right:13px}.section-head h2{font-size:19px;margin:0;color:#183b63;letter-spacing:-.02em}.section-head p{font-size:11px;color:#90a0b3;margin:4px 0 0}.result-count{font-size:11px;color:#91a3b9}.destination-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.destination-card{background:#fff;border:1px solid #e7eef8;border-radius:13px;overflow:hidden;box-shadow:0 5px 16px rgba(25,76,132,.035);cursor:pointer;transition:transform .22s,box-shadow .22s}.destination-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.destination-photo{height:145px;background-size:cover;background-position:center;position:relative}.destination-photo:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(4,31,61,.5))}.destination-index{position:absolute;top:10px;left:11px;z-index:1;color:#fff;font-size:10px;letter-spacing:.08em}.heart-btn{position:absolute;z-index:2;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#3979be}.heart-btn:hover{color:#e35e76}.destination-info{padding:12px 13px 4px;display:flex;justify-content:space-between;align-items:center}.destination-info h3{font-size:16px;margin:0 0 4px}.destination-info p{font-size:10px;color:#8a9bb0;margin:0}.destination-arrow{width:27px;height:27px;border-radius:50%;background:#edf5ff;color:var(--blue);display:grid;place-items:center}.destination-meta{display:flex;justify-content:space-between;align-items:center;padding:9px 13px 12px;color:#91a2b6;font-size:9px}.destination-meta b{font-weight:600;color:#56718f}.destination-meta span{background:#f0f6ff;border-radius:20px;padding:4px 8px}.empty-state{padding:35px;text-align:center;background:#fff;border:1px dashed #d7e5f5;border-radius:12px;color:#8294aa;font-size:13px}.feature-layout{max-width:1244px;margin:0 auto;padding:0 28px 42px;display:grid;grid-template-columns:1.25fr .75fr;gap:17px}.feature-main,.route-panel,.budget-panel,.tips-panel,.saved-section{background:#fff;border:1px solid #e5edf8;border-radius:15px;box-shadow:0 5px 18px rgba(27,73,124,.035)}.feature-main{padding:21px 22px 15px}.section-head.compact{margin-bottom:16px}.section-head.compact h2{font-size:17px}.text-link{border:0;background:none;color:var(--blue);font-size:11px;display:flex;align-items:center;gap:5px}.itinerary-content{display:grid;grid-template-columns:.78fr 1.22fr;gap:18px}.itinerary-cover{min-height:235px;border-radius:11px;background-size:cover;background-position:center;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:17px;color:#fff}.itinerary-cover:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,29,59,.82),rgba(3,29,59,0) 75%)}.itinerary-cover>div{position:relative}.itinerary-cover span{font-size:9px;letter-spacing:.13em;color:#d3eaff}.itinerary-cover h3{font-size:20px;margin:8px 0 5px}.itinerary-cover p{font-size:11px;color:#e5f1ff;margin:0}.day-list{display:flex;flex-direction:column;justify-content:space-around}.day-row{display:grid;grid-template-columns:58px 1fr 17px;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid #edf2f8}.day-row:last-child{border-bottom:0}.day-badge{background:#edf5ff;color:#1268d9;border-radius:7px;padding:7px 5px;text-align:center;font-size:9px;font-weight:700}.day-row h4{font-size:12px;margin:0 0 5px;color:#284765}.day-row p{font-size:10px;line-height:1.5;color:#91a0b2;margin:0}.day-row>svg{color:#a9b9ca}.itinerary-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #edf2f8;margin-top:15px;padding-top:13px;color:#8194aa;font-size:10px}.itinerary-bottom span{display:flex;align-items:center;gap:7px}.outline-btn{border:1px solid #dce8f7;background:#fff;border-radius:9px;color:#38648f;font-size:11px;font-weight:600;padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px}.outline-btn:hover{border-color:#8ebbf0;color:var(--blue);background:#f8fbff}.route-panel{padding:21px 19px 14px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panel-head>div{display:flex;align-items:center;gap:8px;color:var(--blue)}.panel-head h2{font-size:17px;color:#183b63;margin:0}.panel-head>span{font-size:10px;color:#a1afc0}.map-art{height:235px;border-radius:11px;position:relative;overflow:hidden;background:#eef5ec;background-image:linear-gradient(120deg,rgba(255,255,255,.5),rgba(215,236,250,.5)),repeating-linear-gradient(30deg,transparent 0 35px,rgba(135,177,155,.12) 36px 37px),repeating-linear-gradient(120deg,transparent 0 52px,rgba(135,177,155,.12) 53px 54px)}.map-water{position:absolute;right:-60px;top:-40px;width:190px;height:360px;border-radius:50%;background:#d9edfa;transform:rotate(25deg)}.map-art svg{position:absolute;inset:0;width:100%;height:100%}.route-dash{fill:none;stroke:#1675e5;stroke-width:3;stroke-dasharray:7 7}.route-soft{fill:none;stroke:rgba(255,255,255,.9);stroke-width:8}.map-dot{stroke:#fff;stroke-width:4;fill:#176fe0}.map-dot.end{fill:#ed6a64}.map-art text{font-size:13px;font-weight:700;fill:#355b79}.map-contour{fill:none;stroke:rgba(115,161,142,.25);stroke-width:2}.map-legend{position:absolute;bottom:11px;left:12px;display:flex;gap:12px;background:rgba(255,255,255,.85);padding:7px 10px;border-radius:7px;font-size:9px;color:#68829a}.map-legend span{display:flex;align-items:center;gap:5px}.map-legend i{width:7px;height:7px;border-radius:50%;background:#1675e5}.map-legend span+span i{background:#ed6a64}.route-note{display:flex;align-items:center;gap:7px;color:#496b91;font-size:11px;margin:13px 1px 0}.route-note svg{color:var(--blue)}.route-note span{margin-left:auto;color:#a0afbf;font-size:9px}.budget-tools{max-width:1244px;margin:0 auto;padding:0 28px 45px;display:grid;grid-template-columns:1fr 1fr;gap:17px}.budget-panel,.tips-panel{padding:21px 22px}.budget-total{display:flex;align-items:flex-end;justify-content:space-between;padding:12px 0 18px;border-bottom:1px solid #edf2f8}.budget-total small{display:block;color:#8b9db2;font-size:10px;margin-bottom:6px}.budget-total strong{font-size:32px;letter-spacing:-.04em;color:#1268df;display:block}.budget-total span{font-size:10px;color:#8b9db2}.budget-caption{font-size:9px!important;color:#9eacbc!important;padding-bottom:4px}.cost-list{padding:13px 0 4px}.cost-row{display:grid;grid-template-columns:100px 1fr 75px;gap:12px;align-items:center;margin:12px 0}.cost-row>span{display:flex;align-items:center;gap:8px;color:#6e829a;font-size:11px}.cost-row>span svg{color:#2b83dc}.cost-track{height:6px;background:#edf3fa;border-radius:6px;overflow:hidden}.cost-track i{height:100%;display:block;border-radius:6px;background:linear-gradient(90deg,#70b9f6,#176fe0)}.cost-row b{text-align:right;color:#4c6682;font-size:11px}.budget-actions{display:flex;gap:9px;margin-top:12px}.budget-actions>*{flex:1;min-height:36px}.tips-list{display:flex;flex-direction:column}.tip-row{display:flex;align-items:center;gap:12px;padding:13px 1px;border:0;border-bottom:1px solid #edf2f8;background:none;text-align:left;color:#8295ab}.tip-row:last-child{border-bottom:0}.tip-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#eff6ff;color:var(--blue)}.tip-row>span:nth-child(2){flex:1}.tip-row b{display:block;font-size:12px;color:#365371;margin-bottom:4px}.tip-row small{display:block;font-size:10px;color:#9aa9ba}.tip-row>svg{color:#9db0c4}.tip-row:hover b{color:var(--blue)}.saved-section{max-width:1188px;margin:0 auto 48px;padding:22px 24px}.saved-section .section-head{margin-bottom:12px}.saved-empty{display:flex;align-items:center;gap:13px;padding:18px 0;color:#8195ad}.saved-empty>svg{color:#7daee7}.saved-empty>div{flex:1}.saved-empty b{font-size:12px;color:#456381}.saved-empty p{font-size:10px;margin:5px 0 0}.saved-list{display:flex;flex-direction:column}.saved-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #edf2f8}.saved-pin{width:34px;height:34px;border-radius:10px;background:#edf5ff;color:var(--blue);display:grid;place-items:center}.saved-row>div{flex:1}.saved-row b{font-size:12px;display:block;color:#365371}.saved-row small{font-size:10px;color:#97a7b9;display:block;margin-top:4px}.saved-row strong{font-size:11px;color:#3973b4}.saved-row button{border:0;background:none;color:var(--blue);font-size:10px;display:flex;align-items:center;gap:4px}.footer{background:#0c3972;color:#d8e9ff;padding:28px clamp(24px,7vw,100px) 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-brand{display:flex;align-items:center;gap:11px}.footer-brand .brand-mark{background:rgba(255,255,255,.12);color:#d5eaff}.footer-brand b{font-size:15px;display:block}.footer-brand small{font-size:10px;color:#9fbee1;display:block;margin-top:4px}.footer-note{display:flex;gap:23px}.footer-note span{display:flex;align-items:center;gap:6px;color:#b8d2f1;font-size:10px}.disclaimer{width:100%;text-align:center;color:#7fa3cd;font-size:9px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}.toast{position:fixed;z-index:50;left:50%;bottom:28px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;background:#123e70;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:12px;white-space:nowrap}.toast svg{color:#78e0b4}.back-top{position:fixed;right:20px;bottom:20px;border:0;border-radius:50%;width:36px;height:36px;background:#fff;color:var(--blue);box-shadow:0 4px 18px rgba(25,76,132,.14);font-size:20px;z-index:10}.section-anchor{scroll-margin-top:90px}
+@media(max-width:1100px){.nav-links{gap:14px}.nav-item{font-size:11px}.brand{min-width:170px}.brand b{font-size:16px}.searchbox{width:145px}.planner-fields{grid-template-columns:repeat(3,1fr)}.generate-btn{min-height:54px}.destination-grid{grid-template-columns:repeat(3,1fr)}.destination-photo{height:160px}}
+@media(max-width:760px){.topbar{height:65px;padding:0 16px}.brand{min-width:0}.brand-mark{width:37px;height:37px}.brand b{font-size:15px}.brand small{font-size:9px}.nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;padding:10px 18px 18px;box-shadow:0 12px 20px rgba(25,76,132,.1);grid-template-columns:repeat(3,1fr);gap:0}.nav-links.open{display:grid}.nav-item{padding:13px 4px}.nav-item.active:after{bottom:5px;left:25%;right:25%}.searchbox{width:36px;padding:0;justify-content:center;border:0;background:#edf5ff}.searchbox input{display:none}.top-actions{gap:8px}.avatar{width:34px;height:34px}.mobile-menu{display:grid;width:34px;height:34px}.hero{height:355px;padding:25px 22px;align-items:flex-start}.hero-image{background-position:57% center}.hero-copy{margin-top:35px;max-width:90%}.hero-kicker{font-size:10px;margin-bottom:13px}.hero h1{font-size:clamp(35px,9vw,52px)}.hero-sub{font-size:11px;line-height:1.7;max-width:300px}.hero-stamp{display:none}.planner-wrap{padding:0 14px;margin-top:-34px}.planner-card{padding:18px 15px 13px;border-radius:15px}.planner-heading{margin-bottom:14px}.planner-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.field{min-height:65px;padding:9px}.field strong,.field select{font-size:12px}.generate-btn{grid-column:span 2;min-height:48px}.planner-foot{gap:8px;justify-content:space-between;font-size:9px;flex-wrap:wrap}.section,.saved-section{padding-left:15px;padding-right:15px}.destinations-section{padding-top:39px;padding-bottom:28px}.section-head{margin-bottom:15px}.section-head h2{font-size:16px}.section-head p{font-size:10px}.destination-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.destination-photo{height:125px}.destination-info{padding:10px 10px 3px}.destination-info h3{font-size:14px}.destination-info p{font-size:9px}.destination-meta{padding:8px 10px 10px;font-size:8px}.feature-layout{padding:0 15px 28px;grid-template-columns:1fr;gap:12px}.feature-main,.route-panel,.budget-panel,.tips-panel{padding:17px 14px}.section-head.compact h2{font-size:15px}.itinerary-content{grid-template-columns:1fr;gap:10px}.itinerary-cover{min-height:170px}.day-row{padding:10px 0}.day-row p{font-size:9px}.route-panel .map-art{height:205px}.route-note{font-size:10px}.route-note span{font-size:8px}.budget-tools{padding:0 15px 30px;grid-template-columns:1fr;gap:12px}.budget-total strong{font-size:29px}.saved-section{margin:0 15px 30px;padding:17px 14px}.saved-empty{flex-wrap:wrap}.saved-empty .outline-btn{margin-left:48px}.saved-row{gap:8px}.saved-row strong{font-size:9px}.saved-row button{font-size:9px}.footer{padding:24px 18px 17px;justify-content:center;text-align:center}.footer-brand{width:100%;justify-content:center}.footer-note{gap:13px}.footer-note span{font-size:9px}.disclaimer{line-height:1.6}.back-top{right:12px;bottom:12px}}
+@media(max-width:380px){.planner-foot{font-size:8px}.destination-photo{height:108px}.destination-info p{font-size:8px}.destination-meta b{font-size:8px}.cost-row{grid-template-columns:85px 1fr 62px;gap:8px}.footer-note{gap:8px}.footer-note span{font-size:8px}}
+
+
+/* Follow-up: practical trip actions and map lookup */
+.itinerary-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.map-link{display:inline-flex;margin:0 18px 16px;color:#1768cf;font-size:13px;font-weight:700;text-decoration:none}
+.map-link:hover{text-decoration:underline}
+@media(max-width:640px){.itinerary-actions{width:100%;justify-content:flex-start}.itinerary-actions button{flex:1;min-width:92px}}
+@media print{.topbar,.hero,.planner-wrap,.destination-grid,.budget-tools,.tips-panel,.footer,.back-top,.toast,.map-link,.itinerary-actions{display:none!important}.app-shell{background:#fff}.section,.feature-main,.route-panel{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.feature-layout{display:block}.day-row{break-inside:avoid}.saved-section{display:none!important}}
+/* Live destination weather */
+.weather-section{max-width:1244px;margin:0 auto;padding:0 28px 42px}
+.weather-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.weather-heading>div{display:flex;align-items:center;gap:13px}
+.weather-heading h2{font-size:19px;margin:0;color:#183b63;letter-spacing:-.02em}
+.weather-heading p{font-size:11px;color:#90a0b3;margin:4px 0 0}
+.weather-content{background:#fff;border:1px solid #e5edf8;border-radius:15px;padding:20px 22px;box-shadow:0 5px 18px rgba(27,73,124,.035)}
+.weather-loading,.weather-error{padding:26px 10px;text-align:center;color:#8195ad;font-size:12px}
+.weather-error b{color:#385878;font-size:14px}.weather-error p{margin:8px 0 14px}
+.weather-current{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:20px;border-bottom:1px solid #edf2f8}
+.weather-now{display:flex;align-items:center;gap:16px;min-width:200px}.weather-icon{font-size:38px;color:#267cda}.weather-now small,.weather-now b{display:block;color:#8497ad;font-size:11px}.weather-now strong{font-size:34px;line-height:1.15;color:#1768cf;display:block;margin:3px 0}.weather-now b{color:#456381;font-weight:600}
+.weather-stats{display:grid;grid-template-columns:repeat(4,minmax(80px,1fr));gap:14px;flex:1}.weather-stats div{padding-left:14px;border-left:1px solid #edf2f8}.weather-stats small{display:block;font-size:10px;color:#91a2b7;margin-bottom:7px}.weather-stats b{font-size:13px;color:#355879}
+.forecast-title{display:flex;align-items:center;justify-content:space-between;margin:17px 0 12px}.forecast-title b{font-size:13px;color:#355879}.forecast-title span{font-size:10px;color:#9aaabd}.forecast-list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.forecast-day{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 5px;background:#f7faff;border:1px solid #edf3fa;border-radius:10px;min-width:0}.forecast-day>small{font-size:10px;color:#8a9db3}.forecast-day>span{font-size:22px;color:#267cda;height:27px}.forecast-day>b{font-size:10px;color:#54718f;font-weight:600;white-space:nowrap}.forecast-day>strong{font-size:12px;color:#31577e}.forecast-day>strong i{font-style:normal;color:#9bacc0;font-weight:500;margin-left:4px}.forecast-day>small:last-child{font-size:9px;color:#93a5b9}
+.weather-advice{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;margin-top:15px;background:#f0f7ff;border-radius:9px;color:#527394;font-size:11px;line-height:1.6}.weather-advice b{color:#1768cf;white-space:nowrap}.weather-source{font-size:10px;color:#9aabbd;margin:10px 2px 0}.weather-source a{color:#3978bd;text-decoration:none}.weather-source a:hover{text-decoration:underline}
+@media(max-width:760px){.weather-section{padding:0 15px 28px}.weather-heading h2{font-size:16px}.weather-heading p{font-size:10px}.weather-content{padding:15px 13px}.weather-current{align-items:flex-start;flex-direction:column;gap:16px}.weather-stats{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.weather-stats div{padding-left:10px}.forecast-list{grid-template-columns:repeat(4,minmax(0,1fr))}.forecast-day{padding:10px 3px}.forecast-day>b{font-size:9px}.weather-advice{font-size:10px}}
+@media(max-width:380px){.forecast-list{grid-template-columns:repeat(2,minmax(0,1fr))}.weather-heading .outline-btn{padding:8px 9px;font-size:10px}}
+@media print{.weather-section{display:none!important}}
+
+/* Interactive destination map and attraction list */
+.live-map-wrap{overflow:hidden;border:1px solid #e4edf7;border-radius:12px;background:#f4f8fc}
+.travel-map{height:290px;width:100%;background:#edf3f8;position:relative;z-index:1}
+.map-fallback{height:100%;display:grid;place-items:center;padding:24px;text-align:center;color:#7189a4;font-size:12px;line-height:1.7}
+.map-legend{position:static;display:flex;gap:18px;align-items:center;padding:10px 12px;background:#fff}
+.map-legend span{display:flex;align-items:center;gap:6px;color:#7189a4;font-size:10px}
+.map-legend i{width:8px;height:8px;border-radius:50%;background:#2879d0;display:inline-block}
+.map-legend .legend-spot{background:#20a982}
+.spot-heading{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px}
+.spot-heading b{font-size:12px;color:#365371}.spot-heading small{font-size:10px;color:#9aabbd}
+.spot-list{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.spot-row{display:flex;align-items:center;gap:9px;width:100%;padding:9px 8px;border:1px solid transparent;border-radius:9px;background:#f7faff;text-align:left;cursor:pointer;transition:.18s}
+.spot-row:hover,.spot-row.active{border-color:#c9def5;background:#eef6ff}
+.spot-number{width:23px;height:23px;flex:none;display:grid;place-items:center;border-radius:50%;background:#e4f0ff;color:#1768cf;font-size:10px;font-weight:700}
+.spot-copy{min-width:0;flex:1}.spot-copy b{display:block;color:#365371;font-size:11px;margin-bottom:4px}.spot-copy small{display:block;color:#8da0b5;font-size:9px;line-height:1.5}
+.spot-arrow{color:#8ca6c2;font-size:13px}
+.map-popup b{display:block;color:#234c75;font-size:13px}.map-popup small{display:block;color:#2778c9;font-size:10px;margin-top:3px}.map-popup p{max-width:210px;margin:6px 0 0;color:#627d98;font-size:11px;line-height:1.5}
+.leaflet-container{font:inherit}.leaflet-control-attribution{font-size:9px!important}
+@media(max-width:760px){.travel-map{height:235px}.map-legend{gap:12px}.spot-row{padding:8px 6px}}
+@media print{.live-map-wrap{break-inside:avoid}.travel-map{height:200px}}
+
+/* Smart itinerary: date-aware, location-ordered and weather-adaptive */
+.itinerary-plan-note{margin:12px 0 0;padding:10px 12px;border-radius:9px;background:#f6f9fd;color:#8395aa;font-size:10px;line-height:1.65}
+.day-list{gap:10px;justify-content:flex-start}
+.smart-day{padding:12px 12px 10px;border:1px solid #e9f0f8;border-radius:11px;background:#fff}
+.smart-day-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #edf2f8}
+.smart-day-head>div{flex:1;min-width:0}
+.smart-day-head>div>b{display:block;font-size:11px;color:#345676}
+.smart-day-head>div>small{display:block;margin-top:3px;font-size:9px;color:#95a5b8}
+.day-weather-icon{font-size:18px;color:#2878cf}
+.day-spots{padding:5px 0 0}
+.day-spot{display:grid;grid-template-columns:48px 1fr;gap:9px;padding:8px 0;border-bottom:1px dashed #edf2f8}
+.day-spot:last-child{border-bottom:0}
+.day-spot time{padding-top:1px;color:#2878cf;font-size:10px;font-weight:700}
+.day-spot b{display:block;color:#385775;font-size:11px}
+.day-spot small{display:block;margin-top:4px;color:#94a5b8;font-size:9px;line-height:1.5}
+.day-weather{display:flex;flex-direction:column;gap:4px;margin-top:6px;padding:8px 9px;background:#f4f8fd;border-radius:7px}
+.day-weather span{font-size:9px;color:#47739e;font-weight:700}
+.day-weather small{font-size:9px;line-height:1.5;color:#8b9eb3}
+.day-flexible{padding:12px 2px 7px}
+.day-flexible b{font-size:11px;color:#385775}
+.day-flexible p{font-size:9px;line-height:1.6;color:#8b9eb3;margin:5px 0 0}
+@media(max-width:760px){.planner-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.field input[type=date]{font-size:12px}.itinerary-plan-note{font-size:9px}.smart-day{padding:10px 9px}}
+
+
+/* Transport and accommodation planning */
+.logistics-section{max-width:1244px;margin:0 auto;padding:0 28px 44px}
+.logistics-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.logistics-heading>div{display:flex;align-items:center;gap:13px}
+.logistics-heading h2{font-size:19px;margin:0;color:#183b63;letter-spacing:-.02em}
+.logistics-heading p{font-size:11px;color:#90a0b3;margin:4px 0 0}
+.logistics-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.logistics-card{background:#fff;border:1px solid #e5edf8;border-radius:15px;padding:21px 22px;box-shadow:0 5px 18px rgba(27,73,124,.035);min-width:0}
+.logistics-card-title{display:flex;align-items:center;gap:11px;margin-bottom:17px}
+.logistics-icon{width:38px;height:38px;border-radius:11px;background:#edf5ff;color:#1768cf;display:grid;place-items:center;font-size:18px}
+.logistics-card-title h3{font-size:15px;color:#284765;margin:0 0 4px}
+.logistics-card-title p{font-size:10px;color:#91a2b7;margin:0}
+.logistics-field{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #e5edf8;border-radius:9px;padding:11px 13px;margin-bottom:13px}
+.logistics-field span{font-size:11px;color:#8195ab}
+.logistics-field select{border:0;outline:0;background:#fff;color:#284765;font-size:12px;font-weight:700;max-width:65%;text-align:right}
+.estimate-highlight{display:flex;flex-direction:column;gap:5px;padding:14px 15px;background:#f3f8ff;border-radius:10px}
+.estimate-highlight small,.stay-recommendation small{font-size:10px;color:#8198b2}
+.estimate-highlight strong{font-size:25px;color:#1768cf;letter-spacing:-.03em}
+.estimate-highlight span{font-size:10px;color:#879bb2;line-height:1.5}
+.logistics-actions{display:flex;gap:9px;margin-top:12px}
+.logistics-actions>*{flex:1}
+.logistics-actions .outline-btn,.stay-query-link{font-size:10px;padding:9px 10px;text-decoration:none}
+.logistics-disclaimer{font-size:9px;color:#9aaabd;line-height:1.7;margin:12px 1px 0}
+.stay-recommendation{padding:13px 15px;background:#f7faff;border:1px solid #edf3fa;border-radius:10px;margin-bottom:12px}
+.stay-recommendation b{display:block;color:#355879;font-size:14px;margin:6px 0}
+.stay-recommendation p{font-size:10px;line-height:1.6;color:#8398af;margin:0}
+.compact-estimate{padding:11px 14px}
+.compact-estimate strong{font-size:21px}
+.stay-query-link{display:inline-flex;margin-top:11px}
+@media(max-width:760px){
+  .logistics-section{padding:0 15px 28px}
+  .logistics-heading h2{font-size:16px}
+  .logistics-heading p{font-size:10px}
+  .logistics-grid{grid-template-columns:1fr;gap:12px}
+  .logistics-card{padding:17px 14px}
+}
+@media print{.logistics-section{break-inside:avoid}.logistics-actions,.stay-query-link{display:none!important}}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" id="top">
+      <a class="brand" href="#top"><span class="brand-mark">⚓</span><span><b>大连出发</b><small>全国旅行规划助手</small></span></a>
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-item active" data-target="top">首页</button><button class="nav-item" data-target="planner">智能规划</button><button class="nav-item" data-target="destinations">城市攻略</button><button class="nav-item" data-target="weather">天气预报</button><button class="nav-item" data-target="route">路线地图</button><button class="nav-item" data-target="transport">交通住宿</button><button class="nav-item" data-target="budget">预算中心</button><button class="nav-item" data-target="my-trips">我的行程</button>
+      </nav>
+      <div class="top-actions"><label class="searchbox"><span>⌕</span><input id="searchInput" placeholder="搜索目的地…" /></label><button class="avatar" data-target="my-trips" aria-label="我的行程">◎</button><button class="mobile-menu" id="mobileMenu" aria-label="菜单">☰</button></div>
+    </header>
+    <main>
+      <section class="hero"><div class="hero-image"></div><div class="hero-copy"><p class="hero-kicker">从海滨城市出发，发现更多可能</p><h1>从大连出发，<br><em>去看更大的世界</em></h1><p class="hero-sub">把目的地、时间与预算交给规划助手，让每一段旅程更清晰。</p></div><div class="hero-stamp">✧ YOUR NEXT JOURNEY</div></section>
+      <section class="planner-wrap section-anchor" id="planner"><div class="planner-card"><div class="planner-heading"><div class="planner-icon">✦</div><div><h2>开启你的旅行规划</h2><p>告诉我们你的出行需求，生成一份参考行程。</p></div></div><div class="planner-fields">
+        <label class="field"><span>⌖ 出发地</span><strong>大连　⌄</strong></label>
+        <label class="field"><span>⚑ 目的地</span><select id="destination"></select></label>
+        <label class="field"><span>▤ 出发日期</span><input id="travelDate" type="date" required /></label>
+        <label class="field"><span>▦ 旅行天数</span><select id="days"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+        <label class="field"><span>♙ 出行人数</span><select id="people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <label class="field"><span>▣ 人均预算</span><select id="budgetChoice"><option value="1500">¥1,500</option><option value="2000">¥2,000</option><option value="3000" selected>¥3,000</option><option value="5000">¥5,000</option><option value="8000">¥8,000</option></select></label>
+        <button class="primary-btn generate-btn" id="generateBtn">✦ 生成旅行计划　→</button>
+      </div><div class="planner-foot"><span>✓ 目的地灵活选择</span><span>✓ 行程天数可调整</span><span>✓ 预算仅供参考</span></div></div></section>
+      <section class="section destinations-section section-anchor" id="destinations"><div class="section-head"><div><span class="section-mark">01</span><div><h2>下一站，去哪里？</h2><p>从大连出发，发现值得奔赴的城市</p></div></div><span class="result-count" id="resultCount"></span></div><div class="destination-grid" id="destinationGrid"></div><div class="empty-state" id="emptyState" hidden>没有找到这个目的地，试试北京、上海、杭州或其他城市。</div></section>
+      <section class="weather-section section-anchor" id="weather"><div class="weather-heading"><div><span class="section-mark">LIVE</span><div><h2>目的地天气</h2><p id="weatherSubtitle">查询所选城市未来 7 天的天气预报</p></div></div><button class="outline-btn" id="refreshWeather">↻ 刷新天气</button></div><div class="weather-content" id="weatherContent" aria-live="polite"><div class="weather-loading">正在获取天气预报…</div></div><div class="weather-source">天气数据：<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · 预报会随天气模型更新，仅供出行参考。</div></section>
+      <section class="feature-layout section-anchor" id="itinerary"><div class="section feature-main"><div class="section-head compact"><div><span class="section-mark">02</span><div><h2 id="itineraryTitle">精选行程推荐</h2><p id="itinerarySubtitle">一份行程灵感，开启下一次出发</p></div></div><button class="text-link" id="regenerateBtn">重新规划 →</button></div><div class="itinerary-content"><div class="itinerary-cover" id="itineraryCover"><div><span id="itineraryEn">DALIAN → BEIJING</span><h3 id="itineraryCoverTitle">北京 · 城市漫游</h3><p id="itineraryCoverSub">用 3 天，慢慢认识一座城</p></div></div><div class="day-list" id="dayList"></div></div><p class="itinerary-plan-note" id="itineraryPlanNote"></p><div class="itinerary-bottom"><span>▣ 大连出发 · 交通方式请以实际查询为准</span><div class="itinerary-actions"><button class="outline-btn" id="exportBtn">↓ 导出行程</button><button class="outline-btn" id="printBtn">打印方案</button><button class="outline-btn" id="saveBtn">▣ 保存行程</button></div></div></div>
+        <aside class="route-panel section-anchor" id="route"><div class="panel-head"><div><span>⌖</span><h2>景点地图</h2></div><span>可缩放 · 可点击</span></div><div class="live-map-wrap"><div id="travelMap" class="travel-map" role="application" aria-label="目的地景点交互地图"><div class="map-fallback">地图正在加载；如果长时间未显示，请检查网络连接。</div></div><div class="map-legend"><span><i class="legend-start"></i> 目的地中心</span><span><i class="legend-spot"></i> 推荐景点</span></div></div><p class="route-note">✈ 大连 → <b id="routeDestination">北京</b><span>景点位置为规划参考点</span></p><div class="spot-heading"><b>目的地推荐景点</b><small id="spotCount">3 个参考点</small></div><div class="spot-list" id="spotList"></div><a class="map-link" id="mapLink" href="https://map.baidu.com/" target="_blank" rel="noopener noreferrer">打开地图查询大连至目的地路线 ↗</a></aside></section>
+
+      <section class="logistics-section section-anchor" id="transport">
+        <div class="logistics-heading"><div><span class="section-mark">LOGISTICS</span><div><h2>交通与住宿规划</h2><p>根据大连出发距离，比较出行方式并选择住宿预算档位</p></div></div></div>
+        <div class="logistics-grid">
+          <article class="logistics-card">
+            <div class="logistics-card-title"><span class="logistics-icon">✈</span><div><h3>城际交通</h3><p>往返交通方式与费用参考</p></div></div>
+            <label class="logistics-field"><span>出行方式</span><select id="transportMode"><option value="air">飞机</option><option value="rail" selected>铁路（高铁/动车/普速）</option><option value="drive">自驾</option><option value="coach">长途客运</option></select></label>
+            <div class="estimate-highlight"><small>往返交通估算</small><strong id="transportEstimate">计算中…</strong><span id="transportEstimateNote">按当前目的地与人数估算，非实时票价</span></div>
+            <div class="logistics-actions"><a class="outline-btn" id="transportQueryLink" href="https://www.12306.cn/" target="_blank" rel="noopener noreferrer">查询铁路信息 ↗</a><a class="outline-btn" id="transportMapLink" href="https://map.baidu.com/" target="_blank" rel="noopener noreferrer">查询路线 ↗</a></div>
+            <p class="logistics-disclaimer">班次、余票、实际路线、过路费及价格未接入实时服务，请以铁路、航空公司或导航平台显示为准。自驾估算按车辆费用分摊，不代表实际道路里程。</p>
+          </article>
+          <article class="logistics-card">
+            <div class="logistics-card-title"><span class="logistics-icon">⌂</span><div><h3>住宿建议</h3><p>优先考虑景点集中区与公共交通便利性</p></div></div>
+            <label class="logistics-field"><span>住宿档位</span><select id="hotelTier"><option value="budget">经济型</option><option value="comfort" selected>舒适型</option><option value="quality">品质型</option></select></label>
+            <div class="stay-recommendation"><small>建议优先考虑的住宿区域</small><b id="stayArea">目的地中心区域</b><p id="stayReason">优先选择公共交通便利、便于前往主要景点的区域。</p></div>
+            <div class="estimate-highlight compact-estimate"><small>每间房每晚估算</small><strong id="hotelNightlyEstimate">¥280–450</strong><span id="hotelEstimateNote">按住宿档位估算，不代表酒店实时报价</span></div>
+            <a class="outline-btn stay-query-link" id="hotelQueryLink" href="https://www.ctrip.com/" target="_blank" rel="noopener noreferrer">查询住宿与实时房价 ↗</a>
+            <p class="logistics-disclaimer">区域为选址建议，不代表具体酒店推荐。预订前请核对地址、评价、取消政策与实际房价。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="budget-tools section-anchor" id="budget"><div class="budget-panel"><div class="section-head compact"><div><span class="section-mark">03</span><div><h2>预算先心中有数</h2><p>根据目的地与人数估算旅行开销</p></div></div></div><div class="budget-total"><div><small>预计总预算</small><strong id="budgetTotal">¥4,600</strong><span id="budgetPerPerson">约 ¥2,300 / 人</span></div><span class="budget-caption">估算费用 · 非实际报价</span></div><div class="cost-list" id="costList"></div><div class="budget-actions"><button class="primary-btn" id="updateBudget">更新预算</button><button class="outline-btn" id="saveBudget">保存方案</button></div></div>
+        <div class="tips-panel"><div class="section-head compact"><div><span class="section-mark">04</span><div><h2>旅行攻略 · 轻松出行</h2><p>出发前值得了解的实用信息</p></div></div></div><div class="tips-list" id="tipsList"></div></div></section>
+      <section class="saved-section section-anchor" id="my-trips"><div class="section-head"><div><span class="section-mark">05</span><div><h2>我的行程</h2><p>保存的规划会保留在当前浏览器中</p></div></div><span class="result-count" id="savedCount">0 条记录</span></div><div id="savedList"></div></section>
+    </main>
+    <footer class="footer"><div class="footer-brand"><span class="brand-mark">⚓</span><div><b>大连出发</b><small>一场说走就走的旅行，从这里开始</small></div></div><div class="footer-note"><span>◇ 理性规划</span><span>✧ 探索城市</span><span>♡ 珍藏旅程</span></div><small class="disclaimer">本网站为旅行规划演示工具，行程、价格与路线均为估算或示意信息，请以官方渠道为准。</small></footer>
+    <div class="toast" id="toast" hidden></div><button class="back-top" id="backTop" aria-label="返回顶部">↑</button>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+const destinations = [
+  {
+    name:'北京',en:'BEIJING',desc:'千年古都，文化之旅',tag:'历史文化',price:2300,days:3,lat:39.9042,lon:116.4074,image:'photo-1509005084666-3cbc75184cbb',
+    spots:[
+      {name:'故宫博物院',lat:39.9163,lon:116.3972,type:'历史文化',desc:'明清皇家宫殿建筑群，开放安排与预约规则以官方公告为准。',hours:3,ticket:60,indoor:false,priority:5},
+      {name:'天安门广场',lat:39.9055,lon:116.3976,type:'城市地标',desc:'北京中轴线上的代表性公共广场，出行前留意现场管理要求。',hours:1.5,ticket:0,indoor:false,priority:4},
+      {name:'天坛公园',lat:39.8822,lon:116.4066,type:'历史建筑',desc:'明清时期皇家祭祀建筑群，适合了解古代礼制与建筑艺术。',hours:2.5,ticket:15,indoor:false,priority:4},
+      {name:'颐和园',lat:39.9999,lon:116.2755,type:'园林景观',desc:'大型皇家园林，景区范围较大，建议预留充足步行时间。',hours:3.5,ticket:30,indoor:false,priority:4},
+      {name:'国家博物馆',lat:39.9048,lon:116.3976,type:'博物馆',desc:'综合性历史艺术博物馆，展览与预约安排以官方信息为准。',hours:2.5,ticket:0,indoor:true,priority:3}
+    ]
+  },
+  {
+    name:'上海',en:'SHANGHAI',desc:'摩登风情，时尚之都',tag:'都市探索',price:2600,days:3,lat:31.2304,lon:121.4737,image:'photo-1538428494232-9c0d8a3ab403',
+    spots:[
+      {name:'外滩',lat:31.2400,lon:121.4900,type:'城市风光',desc:'黄浦江沿岸观景区域，可欣赏两岸城市景观。',hours:1.5,ticket:0,indoor:false,priority:5},
+      {name:'豫园',lat:31.2271,lon:121.4920,type:'园林建筑',desc:'传统江南园林与历史街区，开放信息请出行前核实。',hours:2,ticket:40,indoor:false,priority:4},
+      {name:'上海博物馆',lat:31.2304,lon:121.4758,type:'博物馆',desc:'综合性博物馆，展览与入馆安排以官方信息为准。',hours:2.5,ticket:0,indoor:true,priority:4},
+      {name:'东方明珠',lat:31.2397,lon:121.4998,type:'城市地标',desc:'陆家嘴代表性观光建筑，登塔项目与票价以官方信息为准。',hours:2,ticket:180,indoor:true,priority:4},
+      {name:'田子坊',lat:31.2089,lon:121.4694,type:'历史街区',desc:'由老弄堂改造而成的创意街区，适合慢行与探索小店。',hours:1.5,ticket:0,indoor:false,priority:3}
+    ]
+  },
+  {
+    name:'杭州',en:'HANGZHOU',desc:'人间天堂，诗意之旅',tag:'自然风光',price:1900,days:3,lat:30.2741,lon:120.1551,image:'photo-1511497584788-876760111969',
+    spots:[
+      {name:'西湖',lat:30.2431,lon:120.1500,type:'自然风光',desc:'杭州城市湖泊景观，可按湖滨、苏堤等区域分段游览。',hours:3,ticket:0,indoor:false,priority:5},
+      {name:'灵隐寺',lat:30.2459,lon:120.1014,type:'人文景观',desc:'西湖西侧的历史寺院，注意尊重场所规定。',hours:2,ticket:45,indoor:false,priority:4},
+      {name:'西溪国家湿地公园',lat:30.2725,lon:120.0648,type:'生态休闲',desc:'湿地生态与水乡景观区域，游览范围及开放情况以现场公告为准。',hours:3,ticket:80,indoor:false,priority:4},
+      {name:'雷峰塔',lat:30.2316,lon:120.1485,type:'历史建筑',desc:'西湖景区南侧的文化地标，可俯瞰部分湖景。',hours:1.5,ticket:40,indoor:true,priority:3},
+      {name:'中国茶叶博物馆',lat:30.2380,lon:120.0990,type:'专题博物馆',desc:'展示茶文化与茶叶历史的专题博物馆，参观信息以官方公告为准。',hours:1.5,ticket:0,indoor:true,priority:3}
+    ]
+  },
+  {
+    name:'成都',en:'CHENGDU',desc:'悠闲生活，美食之都',tag:'美食之旅',price:2100,days:4,lat:30.5728,lon:104.0668,image:'photo-1540573133985-87b6da6d54a9',
+    spots:[
+      {name:'成都大熊猫繁育研究基地',lat:30.7383,lon:104.1440,type:'自然科普',desc:'大熊猫保护与科普展示场所，建议提前查看入园公告。',hours:3,ticket:55,indoor:false,priority:5},
+      {name:'宽窄巷子',lat:30.6635,lon:104.0558,type:'历史街区',desc:'由宽巷子、窄巷子和井巷子组成的历史文化街区。',hours:1.5,ticket:0,indoor:false,priority:4},
+      {name:'锦里古街',lat:30.6467,lon:104.0480,type:'民俗街区',desc:'成都传统风貌商业街区，可体验地方饮食与民俗文化。',hours:1.5,ticket:0,indoor:false,priority:4},
+      {name:'武侯祠',lat:30.6466,lon:104.0556,type:'历史文化',desc:'纪念蜀汉历史人物与文化的博物馆园林景区。',hours:2,ticket:50,indoor:false,priority:4},
+      {name:'成都博物馆',lat:30.6573,lon:104.0648,type:'博物馆',desc:'了解成都城市历史与地域文化的综合性博物馆。',hours:2,ticket:0,indoor:true,priority:3}
+    ]
+  },
+  {
+    name:'西安',en:'XIAN',desc:'千年古都，穿越之旅',tag:'历史探索',price:2000,days:3,lat:34.3416,lon:108.9398,image:'photo-1564507592333-c60657eea523',
+    spots:[
+      {name:'秦始皇帝陵博物院（兵马俑）',lat:34.3853,lon:109.2785,type:'历史遗址',desc:'秦始皇陵相关遗址与兵马俑坑展示区，位于西安市区以东。',hours:3.5,ticket:120,indoor:true,priority:5},
+      {name:'大雁塔',lat:34.2189,lon:108.9647,type:'历史建筑',desc:'唐代佛教建筑与大慈恩寺片区的重要地标。',hours:2,ticket:40,indoor:false,priority:4},
+      {name:'西安钟楼',lat:34.2610,lon:108.9420,type:'城市地标',desc:'西安中心城区标志性古建筑，周边适合步行游览。',hours:1.5,ticket:30,indoor:true,priority:4},
+      {name:'陕西历史博物馆',lat:34.2289,lon:108.9535,type:'博物馆',desc:'展示陕西地区历史文化与文物收藏，入馆预约要求以官方公告为准。',hours:2.5,ticket:0,indoor:true,priority:5},
+      {name:'大唐不夜城',lat:34.2198,lon:108.9622,type:'文化街区',desc:'以唐文化为主题的开放式街区，夜间活动安排以现场为准。',hours:2,ticket:0,indoor:false,priority:3}
+    ]
+  },
+  {
+    name:'哈尔滨',en:'HARBIN',desc:'冰雪之城，浪漫之旅',tag:'冰雪奇缘',price:2200,days:4,lat:45.8038,lon:126.5349,image:'photo-1519501025264-65ba15a82390',
+    spots:[
+      {name:'中央大街',lat:45.7772,lon:126.6170,type:'历史街区',desc:'哈尔滨代表性步行街，保留多种历史建筑风貌。',hours:2,ticket:0,indoor:false,priority:5},
+      {name:'圣索菲亚教堂',lat:45.7598,lon:126.6247,type:'历史建筑',desc:'哈尔滨标志性历史建筑，参观安排以现场公告为准。',hours:1.5,ticket:20,indoor:true,priority:4},
+      {name:'哈尔滨冰雪大世界',lat:45.8038,lon:126.5110,type:'季节性景点',desc:'季节性冰雪主题园区，是否开放及运营时间需按当季官方公告确认。',hours:3.5,ticket:300,indoor:false,priority:5},
+      {name:'太阳岛风景区',lat:45.7972,lon:126.5560,type:'自然风光',desc:'松花江北岸的城市生态景区，季节性项目与开放范围以公告为准。',hours:2.5,ticket:0,indoor:false,priority:3},
+      {name:'黑龙江省博物馆',lat:45.7515,lon:126.6420,type:'博物馆',desc:'了解黑龙江地区自然、人文与历史的博物馆，展览安排以官方公告为准。',hours:2,ticket:0,indoor:true,priority:3}
+    ]
+  }
+];
+const logisticsByCity = {
+  '北京': {area:'东城区 / 前门—王府井一带',reason:'靠近中轴线与多条地铁线路，适合串联故宫、天坛及市中心景点。'},
+  '上海': {area:'人民广场 / 南京东路周边',reason:'位于市中心，地铁线路密集，前往外滩、豫园及博物馆较方便。'},
+  '杭州': {area:'龙翔桥 / 湖滨商圈',reason:'靠近西湖东侧与地铁站，适合安排湖滨、西湖及市区活动。'},
+  '成都': {area:'春熙路 / 天府广场周边',reason:'市中心交通便利，餐饮与公共交通选择较多，适合作为市区游览据点。'},
+  '西安': {area:'钟楼 / 南门周边',reason:'靠近市中心与地铁站，方便前往钟楼、大雁塔片区及城墙周边。'},
+  '哈尔滨': {area:'中央大街 / 索菲亚教堂周边',reason:'步行可达多个市区景点，冬季出行可减少市内换乘距离。'}
+};
+const $ = id => document.getElementById(id);
+const money = n => `¥${Math.round(n).toLocaleString('zh-CN')}`;
+const photo = (id,w=700) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
+let saved = JSON.parse(localStorage.getItem('dalian-trips') || '[]');
+let generated = false;
+let current = destinations[0];
+let toastTimer;
+function notice(message){const el=$('toast');el.textContent='✓ '+message;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2500)}
+function values(){return {destination:$('destination').value,days:Number($('days').value),people:Number($('people').value),budget:Number($('budgetChoice').value),travelDate:$('travelDate')?.value||localDateKey(new Date())}}
+function estimateLogistics(){
+  const v=values(),d=destinations.find(x=>x.name===v.destination)||destinations[0];
+  const dalian={lat:38.9140,lon:121.6147};
+  const km=distanceKm(dalian,d);
+  const mode=$('transportMode')?.value||'rail';
+  const tier=$('hotelTier')?.value||'comfort';
+  const rates={budget:220,comfort:360,quality:620};
+  const nightly=rates[tier];
+  const rooms=Math.ceil(v.people/2);
+  const nights=Math.max(0,v.days-1);
+  let transportPerPerson=0,transportLabel='';
+  if(mode==='air'){transportPerPerson=520+km*.62;transportLabel='飞机往返参考估算';}
+  else if(mode==='rail'){transportPerPerson=180+km*.34;transportLabel='铁路往返参考估算';}
+  else if(mode==='drive'){transportPerPerson=(km*2*1.05)/Math.max(1,v.people);transportLabel='自驾车辆费用分摊估算';}
+  else {transportPerPerson=100+km*.22;transportLabel='长途客运往返参考估算';}
+  // 距离和费用均为模型估值，不代表实际线路、可用班次或报价。
+  const transport=Math.round(transportPerPerson*v.people);
+  const lodging=Math.round(rooms*nights*nightly);
+  const scale=v.days/d.days;
+  const food=Math.round(d.price*.22*scale*v.people);
+  const tickets=Math.round(d.price*.10*scale*v.people);
+  const local=Math.round(d.price*.18*scale*v.people);
+  const other=Math.round(d.price*.06*scale*v.people);
+  return {km,mode,tier,nightly,rooms,nights,transport,transportPerPerson:Math.round(transportPerPerson),transportLabel,lodging,food,tickets,local,other,total:transport+lodging+food+tickets+local+other};
+}
+function totalCost(){return estimateLogistics().total}
+function renderLogistics(){
+  const v=values(),d=destinations.find(x=>x.name===v.destination)||destinations[0];
+  const cost=estimateLogistics(),area=logisticsByCity[d.name]||{area:'市中心公共交通便利区域',reason:'优先选择靠近地铁或公交站、便于前往主要景点的住宿区域。'};
+  const modeNames={air:'飞机',rail:'铁路',drive:'自驾',coach:'长途客运'};
+  $('transportEstimate').textContent=money(cost.transport);
+  $('transportEstimateNote').textContent=`${modeNames[cost.mode]} · ${cost.transportLabel} · 约 ${money(cost.transportPerPerson)}/人`;
+  $('transportQueryLink').href=cost.mode==='rail'?'https://www.12306.cn/':`https://www.baidu.com/s?wd=${encodeURIComponent('大连到'+d.name+modeNames[cost.mode]+'交通查询')}`;
+  $('transportQueryLink').textContent=cost.mode==='rail'?'查询铁路信息 ↗':`查询${modeNames[cost.mode]}信息 ↗`;
+  $('transportMapLink').href=`https://map.baidu.com/search/${encodeURIComponent('大连到'+d.name)}`;
+  $('stayArea').textContent=area.area;
+  $('stayReason').textContent=area.reason;
+  const ranges={budget:'¥160–280',comfort:'¥280–450',quality:'¥500–800'};
+  $('hotelNightlyEstimate').textContent=ranges[cost.tier];
+  $('hotelEstimateNote').textContent=`${cost.rooms} 间房 × ${cost.nights} 晚，住宿合计约 ${money(cost.lodging)}（按每间房估算）`;
+  $('hotelQueryLink').href=`https://www.baidu.com/s?wd=${encodeURIComponent(d.name+' '+area.area+' 酒店')}`;
+}
+function saveTrip(){const v=values();const item={destination:v.destination,days:v.days,people:v.people,budget:Math.round(totalCost()/v.people),budgetChoice:v.budget,total:Math.round(totalCost()),transportMode:$('transportMode')?.value||'rail',hotelTier:$('hotelTier')?.value||'comfort',travelDate:v.travelDate,createdAt:new Date().toLocaleDateString('zh-CN')};saved=[item,...saved.filter(x=>!(x.destination===item.destination&&x.days===item.days&&x.people===item.people&&x.travelDate===item.travelDate))].slice(0,8);localStorage.setItem('dalian-trips',JSON.stringify(saved));renderSaved();notice('行程已保存在本机浏览器')}
+const weatherText = code => ({0:'晴朗',1:'大致晴朗',2:'局部多云',3:'阴天',45:'有雾',48:'雾凇',51:'毛毛雨',53:'中等毛毛雨',55:'强毛毛雨',56:'冻毛毛雨',57:'强冻毛毛雨',61:'小雨',63:'中雨',65:'大雨',66:'冻雨',67:'强冻雨',71:'小雪',73:'中雪',75:'大雪',77:'雪粒',80:'阵雨',81:'中等阵雨',82:'强阵雨',85:'阵雪',86:'强阵雪',95:'雷雨',96:'雷雨伴冰雹',99:'强雷雨伴冰雹'})[code] || '天气变化';
+const weatherIcon = code => code===0?'☀':code<=3?'☁':[45,48].includes(code)?'〰':[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)?'☂':[71,73,75,77,85,86].includes(code)?'❄':'⚡';
+let weatherRequestId = 0;
+let weatherForecast = [];
+let weatherForecastCity = '';
+let currentPlanDays = [];
+async function loadWeather(){
+  const d=destinations.find(x=>x.name===$('destination').value)||destinations[0];
+  const requestId=++weatherRequestId;
+  $('weatherSubtitle').textContent=`${d.name} · 未来 7 天预报`;
+  $('weatherContent').innerHTML='<div class="weather-loading">正在获取天气预报…</div>';
+  const params=new URLSearchParams({latitude:d.lat,longitude:d.lon,current:'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m',daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max',forecast_days:'16',timezone:'auto'});
+  try{
+    const response=await fetch(`https://api.open-meteo.com/v1/forecast?${params}`,{headers:{Accept:'application/json'}});
+    if(!response.ok) throw new Error(`天气服务返回 ${response.status}`);
+    const data=await response.json();
+    if(requestId!==weatherRequestId)return;
+    const c=data.current,day=data.daily;
+    const updated=new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+    const forecast=day.time.map((date,i)=>({date,code:day.weather_code[i],max:Math.round(day.temperature_2m_max[i]),min:Math.round(day.temperature_2m_min[i]),rain:day.precipitation_probability_max[i],wind:Math.round(day.wind_speed_10m_max[i])}));
+    weatherForecast=forecast; weatherForecastCity=d.name;
+    const visibleForecast=forecast.slice(0,7);
+    const maxRain=Math.max(...visibleForecast.map(x=>x.rain??0));
+    const wet=visibleForecast.filter(x=>(x.rain??0)>=50).length;
+    const advice=wet?`未来 7 天有 ${wet} 天降水概率达到 50% 或以上，建议准备雨具。`:maxRain>=30?'部分时段可能有降水，出门前再确认天气。':'未来 7 天降水概率整体较低，仍建议出发前查看临近预报。';
+    $('weatherContent').innerHTML=`<div class="weather-current"><div class="weather-now"><span class="weather-icon">${weatherIcon(c.weather_code)}</span><div><small>当前天气 · ${d.name}</small><strong>${Math.round(c.temperature_2m)}°</strong><b>${weatherText(c.weather_code)}</b></div></div><div class="weather-stats"><div><small>体感温度</small><b>${Math.round(c.apparent_temperature)}°C</b></div><div><small>相对湿度</small><b>${c.relative_humidity_2m}%</b></div><div><small>风速</small><b>${Math.round(c.wind_speed_10m)} km/h</b></div><div><small>当前降水</small><b>${Number(c.precipitation).toFixed(1)} mm</b></div></div></div><div class="forecast-title"><b>未来 7 天</b><span>数据更新于 ${updated}</span></div><div class="forecast-list">${visibleForecast.map((f,i)=>`<div class="forecast-day"><small>${i===0?'今天':new Date(`${f.date}T12:00:00`).toLocaleDateString('zh-CN',{weekday:'short',month:'numeric',day:'numeric'})}</small><span>${weatherIcon(f.code)}</span><b>${weatherText(f.code)}</b><strong>${f.max}° <i>${f.min}°</i></strong><small>降水 ${f.rain??'—'}%</small></div>`).join('')}</div><div class="weather-advice"><b>出行提醒</b><span>${advice}</span></div>`;
+    $('weatherSubtitle').textContent=`${d.name} · 未来 7 天预报 · 自动匹配当地时区`;
+    if(generated && current.name===d.name) renderSmartItinerary();
+  }catch(error){
+    if(requestId!==weatherRequestId)return;
+    $('weatherContent').innerHTML=`<div class="weather-error"><b>暂时无法获取天气数据</b><p>${error.message||'请检查网络连接后重试。'}</p><button class="outline-btn" id="retryWeather">重新加载</button></div>`;
+    $('retryWeather')?.addEventListener('click',loadWeather);
+  }
+}
+
+let travelMap = null;
+let mapMarkers = [];
+let activeSpotIndex = 0;
+function renderSpotList(){
+  const spots=current.spots;
+  $('spotCount').textContent=`${spots.length} 个参考点`;
+  $('spotList').innerHTML=spots.map((spot,index)=>`<button class="spot-row ${index===activeSpotIndex?'active':''}" data-spot="${index}"><span class="spot-number">${index+1}</span><span class="spot-copy"><b>${spot.name}</b><small>${spot.type} · ${spot.desc}</small></span><span class="spot-arrow">↗</span></button>`).join('');
+  document.querySelectorAll('[data-spot]').forEach(button=>button.addEventListener('click',()=>focusSpot(Number(button.dataset.spot))));
+}
+function focusSpot(index){
+  const spot=current.spots[index]; if(!spot)return;
+  activeSpotIndex=index;
+  if(travelMap && mapMarkers[index]){
+    travelMap.flyTo([spot.lat,spot.lon],13,{duration:.55});
+    mapMarkers[index].openPopup();
+  }
+  renderSpotList();
+}
+function updateTravelMap(){
+  $('routeDestination').textContent=current.name;
+  $('mapLink').href=`https://map.baidu.com/search/${encodeURIComponent('大连到'+current.name)}`;
+  activeSpotIndex=0;
+  renderSpotList();
+  if(!window.L){
+    $('travelMap').innerHTML='<div class="map-fallback">地图组件未能加载。请检查网络，或使用下方地图查询链接。</div>';
+    return;
+  }
+  if(!travelMap){
+    travelMap=L.map('travelMap',{scrollWheelZoom:false}).setView([current.lat,current.lon],10);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
+    }).addTo(travelMap);
+  }
+  mapMarkers.forEach(marker=>marker.remove());
+  mapMarkers=[];
+  current.spots.forEach((spot,index)=>{
+    const marker=L.marker([spot.lat,spot.lon]).addTo(travelMap);
+    marker.bindPopup(`<div class="map-popup"><b>${spot.name}</b><small>${spot.type}</small><p>${spot.desc}</p></div>`);
+    marker.on('click',()=>{activeSpotIndex=index;renderSpotList()});
+    mapMarkers.push(marker);
+  });
+  const bounds=L.latLngBounds(current.spots.map(spot=>[spot.lat,spot.lon]));
+  travelMap.fitBounds(bounds.pad(.22),{maxZoom:11});
+  setTimeout(()=>travelMap.invalidateSize(),120);
+}
+
+function renderDestinations(){const q=$('searchInput').value.trim();const list=destinations.filter(d=>d.name.includes(q));$('resultCount').textContent=`${list.length} 个目的地`;$('emptyState').hidden=list.length>0;$('destinationGrid').innerHTML=list.map((d,i)=>`<article class="destination-card" data-pick="${d.name}"><div class="destination-photo" style="background-image:url('${photo(d.image,600)}')"><span class="destination-index">0${i+1}</span><button class="heart-btn" data-fav="${d.name}" aria-label="收藏">${saved.some(x=>x.destination===d.name)?'♥':'♡'}</button></div><div class="destination-info"><div><h3>${d.name}</h3><p>${d.desc}</p></div><span class="destination-arrow">↗</span></div><div class="destination-meta"><span>${d.tag}</span><b>参考 ${money(d.price)}/人</b></div></article>`).join('');document.querySelectorAll('[data-pick]').forEach(el=>el.addEventListener('click',()=>{$('destination').value=el.dataset.pick;makePlan(true)}));document.querySelectorAll('[data-fav]').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();const d=destinations.find(x=>x.name===el.dataset.fav);if(saved.some(x=>x.destination===d.name))saved=saved.filter(x=>x.destination!==d.name);else saved.unshift({destination:d.name,days:d.days,people:2,budget:d.price,createdAt:'已收藏'});localStorage.setItem('dalian-trips',JSON.stringify(saved));renderDestinations();renderSaved();notice('收藏状态已更新')}))}
+function localDateKey(date){
+  const year=date.getFullYear(),month=String(date.getMonth()+1).padStart(2,'0'),day=String(date.getDate()).padStart(2,'0');
+  return `${year}-${month}-${day}`;
+}
+function addDays(dateString,offset){
+  const date=new Date(`${dateString}T12:00:00`);date.setDate(date.getDate()+offset);return localDateKey(date);
+}
+function dateLabel(dateString){
+  const date=new Date(`${dateString}T12:00:00`);
+  return date.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'});
+}
+function distanceKm(a,b){
+  const rad=value=>value*Math.PI/180;
+  const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);
+  const value=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;
+  return 6371*2*Math.atan2(Math.sqrt(value),Math.sqrt(1-value));
+}
+function optimizeSpotOrder(spots){
+  const remaining=[...spots],ordered=[];
+  let point={lat:current.lat,lon:current.lon};
+  while(remaining.length){
+    let bestIndex=0,bestDistance=Infinity;
+    remaining.forEach((spot,index)=>{const distance=distanceKm(point,spot);if(distance<bestDistance){bestDistance=distance;bestIndex=index}});
+    const [next]=remaining.splice(bestIndex,1);ordered.push(next);point=next;
+  }
+  return ordered;
+}
+function choosePlanSpots(){
+  const v=values(),desiredCount=Math.min(current.spots.length,v.days===2?4:5);
+  const ticketCap=Math.max(100,Math.round(v.budget*.10));
+  const ranked=[...current.spots].sort((a,b)=>b.priority-a.priority||a.ticket-b.ticket);
+  const selected=[];let ticketTotal=0,budgetOverrun=false;
+  ranked.forEach(spot=>{
+    if(selected.length>=desiredCount)return;
+    if(ticketTotal+spot.ticket<=ticketCap){selected.push(spot);ticketTotal+=spot.ticket}
+  });
+  if(selected.length<Math.min(3,desiredCount)){
+    const affordableFirst=ranked.filter(spot=>!selected.includes(spot)).sort((a,b)=>a.ticket-b.ticket||b.priority-a.priority);
+    affordableFirst.slice(0,Math.min(3,desiredCount)-selected.length).forEach(spot=>{selected.push(spot);ticketTotal+=spot.ticket});
+    budgetOverrun=ticketTotal>ticketCap;
+  }
+  return {spots:optimizeSpotOrder(selected),ticketTotal,ticketCap,omitted:current.spots.length-selected.length,budgetOverrun};
+}
+function weatherForDate(dateString){
+  return weatherForecastCity===current.name?weatherForecast.find(item=>item.date===dateString)||null:null;
+}
+function weatherAdvice(item){
+  if(!item)return {label:'天气待确认',note:'所选日期暂未匹配到预报数据，请临近出发时再次查看。',indoorFirst:false};
+  const wet=(item.rain??0)>=50||[51,53,55,61,63,65,71,73,75,80,81,82,85,86,95,96,99].includes(item.code);
+  if(wet)return {label:`${weatherText(item.code)} · 降水概率 ${item.rain??'—'}%`,note:'天气可能影响户外游览，已优先安排室内景点；出行前请再次核对临近预报。',indoorFirst:true};
+  return {label:`${weatherText(item.code)} · ${item.max}°/${item.min}°C`,note:'天气条件相对适合户外活动，已优先安排户外景点；注意按体感温度增减衣物。',indoorFirst:false};
+}
+function createPlanDays(){
+  const v=values(),choice=choosePlanSpots(),spots=choice.spots;
+  const activeDays=Math.min(v.days,Math.ceil(spots.length/2));
+  const counts=Array.from({length:activeDays},(_,i)=>Math.floor(spots.length/activeDays)+(i<spots.length%activeDays?1:0));
+  let cursor=0;
+  const days=Array.from({length:v.days},(_,index)=>{
+    const date=addDays(v.travelDate,index),forecast=weatherForDate(date),weather=weatherAdvice(forecast);
+    const count=counts[index]||0;
+    let dailySpots=spots.slice(cursor,cursor+count);cursor+=count;
+    dailySpots=dailySpots.sort((a,b)=>weather.indoorFirst?Number(b.indoor)-Number(a.indoor):Number(a.indoor)-Number(b.indoor));
+    const timeSlots=dailySpots.length===3?['09:00','13:30','16:00']:dailySpots.length===2?['09:30','14:00']:['10:00'];
+    return {day:index+1,date,forecast,weather,spots:dailySpots,timeSlots,isFlexible:dailySpots.length===0};
+  });
+  return {days,choice};
+}
+function renderSmartItinerary(){
+  const {days,choice}=createPlanDays();currentPlanDays=days;
+  const v=values();
+  $('dayList').innerHTML=days.map(day=>{
+    const weatherHtml=`<div class="day-weather"><span>天气参考：${day.weather.label}</span><small>${day.weather.note}</small></div>`;
+    const spotHtml=day.isFlexible
+      ? `<div class="day-flexible"><b>弹性体验日</b><p>建议在${current.name}安排自由活动、周边慢游或休整，也可根据兴趣从景点地图中补充目的地。</p></div>`
+      : `<div class="day-spots">${day.spots.map((spot,index)=>`<div class="day-spot"><time>${day.timeSlots[index]}</time><div><b>${spot.name}</b><small>${spot.type} · 约 ${spot.hours} 小时 · ${spot.indoor?'室内':'户外'} · 门票参考 ¥${spot.ticket}</small></div></div>`).join('')}</div>`;
+    return `<article class="smart-day"><div class="smart-day-head"><span class="day-badge">DAY ${day.day}</span><div><b>${dateLabel(day.date)}</b><small>${day.isFlexible?'自由活动与弹性安排':'按地理位置与游览时长安排'}</small></div><span class="day-weather-icon">${day.forecast?weatherIcon(day.forecast.code):'◇'}</span></div>${spotHtml}${weatherHtml}</article>`;
+  }).join('');
+  const budgetNote=choice.omitted?`按人均预算的门票预留额（约 10%）优先安排 ${choice.spots.length} 个景点，另有 ${choice.omitted} 个景点可按实际预算选择。`:`已纳入 ${choice.spots.length} 个景点，门票参考合计约 ¥${choice.ticketTotal}/人。`;
+  $('itineraryPlanNote').textContent=budgetNote+(choice.budgetOverrun?' 为保证行程至少包含 3 个景点，门票预估略超出预留额度。':'')+' 景点门票和游览时长均为规划估值，出行前请核对预约、开放时间及票价。';
+}
+function makePlan(scroll=false){
+  const v=values();current=destinations.find(x=>x.name===v.destination)||destinations[0];generated=true;
+  weatherForecast=[];weatherForecastCity=current.name;loadWeather();
+  $('itineraryTitle').textContent='你的智能参考行程';
+  $('itinerarySubtitle').textContent=`大连 → ${current.name} · ${v.travelDate} 出发 · ${v.days}天${v.people}人`;
+  $('itineraryCover').style.backgroundImage=`url('${photo(current.image,900)}')`;
+  $('itineraryEn').textContent=`DALIAN → ${current.en}`;
+  $('itineraryCoverTitle').textContent=`${current.name} · 城市漫游`;
+  $('itineraryCoverSub').textContent=`用 ${v.days} 天，按天气与景点位置安排路线`;
+  updateTravelMap();renderSmartItinerary();renderLogistics();renderBudget();
+  if(scroll)$('itinerary').scrollIntoView({behavior:'smooth'});
+  notice(`已生成${current.name}${v.days}天智能参考行程`);
+}
+
+function exportTrip(){
+  const v=values(),cost=estimateLogistics(),total=cost.total;
+  const modeNames={air:'飞机',rail:'铁路',drive:'自驾',coach:'长途客运'};
+  const rows=['大连出发 · 全国旅行规划助手',`目的地：${current.name}`,`出发日期：${v.travelDate}`,`出行人数：${v.people}人`,`旅行天数：${v.days}天`,`预计总预算：${money(total)}（约${money(total/v.people)}/人）`,`交通方式：${modeNames[cost.mode]}，往返估算 ${money(cost.transport)}`,`住宿建议：${logisticsByCity[current.name]?.area||'市中心公共交通便利区域'}，住宿估算 ${money(cost.lodging)}`,'','智能参考行程：'];
+  currentPlanDays.forEach(day=>{
+    rows.push(`第${day.day}天｜${dateLabel(day.date)}`);
+    if(day.isFlexible)rows.push('自由活动与弹性安排，可按兴趣补充景点。');
+    else day.spots.forEach((spot,index)=>rows.push(`${day.timeSlots[index]} ${spot.name}（约${spot.hours}小时，门票参考¥${spot.ticket}）`));
+    rows.push(`天气参考：${day.weather.label}；${day.weather.note}`,'');
+  });
+  rows.push('说明：交通、住宿、餐饮与门票均为估算，不是实时票价或酒店报价；班次、余票、开放时间、预约和天气请以官方或实时信息为准。');
+  const blob=new Blob([rows.join('\n')],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`大连至${current.name}${v.days}日旅行计划.txt`;a.click();URL.revokeObjectURL(url);notice('智能行程文本已导出');
+}
+
+function renderBudget(){
+  const v=values(),c=estimateLogistics(),total=c.total;
+  $('budgetTotal').textContent=money(total);
+  $('budgetPerPerson').textContent=`约 ${money(total/v.people)} / 人`;
+  const items=[['✈','城际交通',c.transport],['▣','住宿',c.lodging],['♨','餐饮',c.food],['◇','景点门票',c.tickets],['⌖','市内交通',c.local],['＋','其他',c.other]];
+  $('costList').innerHTML=items.map(([icon,label,value])=>`<div class="cost-row"><span>${icon} ${label}</span><div class="cost-track"><i style="width:${total?value/total*100:0}%"></i></div><b>${money(value)}</b></div>`).join('');
+}
+function renderSaved(){$('savedCount').textContent=`${saved.length} 条记录`;if(!saved.length){$('savedList').innerHTML=`<div class="saved-empty"><span>▣</span><div><b>还没有保存的行程</b><p>选择目的地并生成计划，再点击“保存行程”。</p></div><button class="outline-btn" data-target="planner">开始规划 →</button></div>`}else{$('savedList').innerHTML=`<div class="saved-list">${saved.map((s,i)=>`<div class="saved-row"><span class="saved-pin">⌖</span><div><b>大连 → ${s.destination}</b><small>${s.days}天 · ${s.people}人 · ${s.travelDate||'日期待定'} · ${s.createdAt}</small></div><strong>${money(s.budget)}/人</strong><button data-edit="${i}">继续编辑 →</button></div>`).join('')}</div>`;document.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{const s=saved[Number(b.dataset.edit)];$('destination').value=s.destination;$('days').value=s.days;$('people').value=s.people;$('budgetChoice').value=String(s.budgetChoice||3000);if(s.travelDate)$('travelDate').value=s.travelDate;if(s.transportMode)$('transportMode').value=s.transportMode;if(s.hotelTier)$('hotelTier').value=s.hotelTier;makePlan(true)}))}document.querySelectorAll('[data-target="planner"]').forEach(b=>b.addEventListener('click',()=>jump('planner')))}
+function jump(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.target===id))}
+function init(){ const today=localDateKey(new Date());$('travelDate').min=today;$('travelDate').max=addDays(today,15);$('travelDate').value=today; $('destination').innerHTML=destinations.map(d=>`<option value="${d.name}">${d.name}</option>`).join('');$('tipsList').innerHTML=[['交通查询','提前比较飞机、高铁等出行方式','▣'],['住宿建议','优先选择交通便利、评价可靠的住宿','⌂'],['景点推荐','结合开放时间与个人兴趣安排路线','◇'],['出行清单','证件、天气、行李与应急联系方式','✓']].map(([t,d,i])=>`<button class="tip-row" data-tip="${t}"><span class="tip-icon">${i}</span><span><b>${t}</b><small>${d}</small></span><span>↗</span></button>`).join('');document.querySelectorAll('[data-tip]').forEach(b=>b.addEventListener('click',()=>notice(`${b.dataset.tip}：请结合出行日期查询最新信息`)));renderDestinations();renderSaved();makePlan(false);$('transportMode').addEventListener('change',()=>{renderLogistics();renderBudget()});$('hotelTier').addEventListener('change',()=>{renderLogistics();renderBudget()});$('searchInput').addEventListener('input',renderDestinations);$('refreshWeather').addEventListener('click',loadWeather);$('generateBtn').addEventListener('click',()=>makePlan(true));$('regenerateBtn').addEventListener('click',()=>makePlan(false));$('saveBtn').addEventListener('click',saveTrip);$('exportBtn').addEventListener('click',exportTrip);$('printBtn').addEventListener('click',()=>window.print());$('saveBudget').addEventListener('click',saveTrip);$('updateBudget').addEventListener('click',()=>{renderBudget();notice('预算已按当前参数重新估算')});['destination','days','people','budgetChoice','travelDate'].forEach(id=>$(id).addEventListener('change',()=>{renderBudget();renderLogistics();if(id==='destination'){renderDestinations();loadWeather()}if(id==='travelDate'){makePlan(false)}}));document.querySelectorAll('[data-target]').forEach(b=>b.addEventListener('click',()=>jump(b.dataset.target)));$('mobileMenu').addEventListener('click',()=>$('navLinks').classList.toggle('open'));$('backTop').addEventListener('click',()=>jump('top'))}
+init();
+
+</script>
+</body>
+</html>
